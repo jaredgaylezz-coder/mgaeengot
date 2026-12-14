@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security Breach</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #030303;
+    color: #00ff66;
+    font-family: Consolas, monospace;
+    overflow: hidden;
+}
+
+.screen {
+    min-height: 100vh;
+    padding: 20px;
+    background: radial-gradient(circle at center, #101010, #000 80%);
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #ff0033;
+    padding-bottom: 15px;
+    color: #ff0033;
+    font-size: 13px;
+    letter-spacing: 2px;
+    gap: 10px;
+}
+
+.warning {
+    text-align: center;
+    margin: 35px 0;
+    color: #ff0033;
+    font-size: clamp(20px, 4vw, 38px);
+    font-weight: bold;
+    text-shadow: 0 0 15px red;
+    animation: flicker 1.5s infinite;
+}
+
+@keyframes flicker {
+    0%, 90%, 100% { opacity: 1; }
+    92% { opacity: .4; }
+    95% { opacity: .8; }
+}
+
+.terminal {
+    border: 1px solid #252525;
+    background: rgba(0, 0, 0, .95);
+    padding: 20px;
+    height: 45vh;
+    overflow: hidden;
+    box-shadow: 0 0 20px #003311;
+}
+
+.line {
+    margin-bottom: 8px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.red {
+    color: #ff0033;
+}
+
+.yellow {
+    color: #ffcc00;
+}
+
+.white {
+    color: #ddd;
+}
+
+.progress-container {
+    margin: 25px 0;
+    border: 1px solid #ff0033;
+    height: 25px;
+    background: #111;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #770000, #ff0033);
+    transition: width .3s;
+    box-shadow: 0 0 15px red;
+}
+
+.status {
+    text-align: center;
+    color: #ff0033;
+    font-size: 20px;
+    margin: 20px;
+    letter-spacing: 2px;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.box {
+    border: 1px solid #292929;
+    padding: 15px;
+    background: #080808;
+}
+
+.box h3 {
+    color: #ff0033;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.box p {
+    color: #00ff66;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.footer {
+    text-align: center;
+    color: #555;
+    font-size: 11px;
+    margin-top: 25px;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .96);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.alert {
+    border: 2px solid red;
+    background: #080000;
+    padding: 35px;
+    max-width: 550px;
+    width: 100%;
+    box-shadow: 0 0 40px red;
+    animation: reveal .8s ease-out, pulse 1s infinite alternate;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: scale(.65);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse {
+    from { box-shadow: 0 0 15px #550000; }
+    to { box-shadow: 0 0 40px red; }
+}
+
+.alert h1 {
+    color: red;
+    margin-bottom: 20px;
+    font-size: clamp(25px, 7vw, 48px);
+    text-shadow: 0 0 15px red;
+    animation: glitch .3s infinite;
+}
+
+.alert h2 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: clamp(17px, 4vw, 25px);
+}
+
+.alert p {
+    color: #ddd;
+    line-height: 1.7;
+}
+
+.skull {
+    width: 90px;
+    height: 90px;
+    border: 2px solid red;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 25px;
+    font-size: 48px;
+    color: red;
+    box-shadow: 0 0 25px red;
+    animation: skullPulse 1s infinite alternate;
+}
+
+@keyframes skullPulse {
+    from {
+        transform: scale(1);
+        box-shadow: 0 0 15px red;
+    }
+    to {
+        transform: scale(1.08);
+        box-shadow: 0 0 45px red;
+    }
+}
+
+@keyframes glitch {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-2px); }
+    50% { transform: translateX(2px); }
+    75% { transform: translateX(-1px); }
+    100% { transform: translateX(0); }
+}
+
+.finalWarning {
+    color: red;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-top: 25px;
+    animation: flicker .8s infinite;
+}
+
+button {
+    margin-top: 25px;
+    background: #ff0033;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-family: Consolas, monospace;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #aa0022;
+}
+
+@media(max-width: 600px) {
+    .screen {
+        padding: 12px;
+    }
+
+    .terminal {
+        height: 38vh;
+        padding: 12px;
+    }
+
+    .line {
+        font-size: 11px;
+    }
+
+    .warning {
+        margin: 25px 0;
+    }
+
+    .status {
+        font-size: 15px;
+    }
+
+    .details {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .box {
+        padding: 10px;
+    }
+
+    .box p {
+        font-size: 11px;
+    }
+
+    .box h3 {
+        font-size: 10px;
+    }
+
+    .alert {
+        padding: 25px 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen">
+
+    <div class="top">
+        <span>SECURITY SYSTEM</span>
+        <span id="clock">00:00:00</span>
+    </div>
+
+    <div class="warning">
+        ⚠ UNAUTHORIZED SESSION DETECTED ⚠
+    </div>
+
+    <div class="terminal" id="terminal">
+        <div class="line red">[SYSTEM] Security monitor activated</div>
+        <div class="line">[NETWORK] Checking active sessions...</div>
+        <div class="line yellow">[WARNING] Unknown session detected</div>
+    </div>
+
+    <div class="status" id="status">
+        ESTABLISHING CONNECTION...
+    </div>
+
+    <div class="progress-container">
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <div class="details">
+
+        <div class="box">
+            <h3>SESSION STATUS</h3>
+            <p id="session">ANALYZING</p>
+        </div>
+
+        <div class="box">
+            <h3>DATABASE LINK</h3>
+            <p id="database">WAITING</p>
+        </div>
+
+        <div class="box">
+            <h3>SECURITY CHECK</h3>
+            <p id="security">INITIALIZING</p>
+        </div>
+
+        <div class="box">
+            <h3>ACCESS STATUS</h3>
+            <p id="access">PENDING</p>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        SECURITY MONITOR // SESSION ANALYSIS // TERMINAL ACTIVE
+    </div>
+
+</div>
+
+<div class="overlay" id="overlay">
+
+    <div class="alert">
+
+        <div class="skull">☠</div>
+
+        <h1>YOU MESSED WITH THE WRONG MAN</h1>
+
+        <h2>SAY SORRY TO MY GIRL</h2>
+
+        <p>
+            Visual security simulation finished.
+            <br><br>
+            YOU ARE PLAYING MY GAME?
+            <br><br>
+            <span style="color:red;font-weight:bold">
+                NEVER UNDERESTIMATE THE WRONG GUY.
+            </span>
+        </p>
+
+        <div class="finalWarning">
+            SAY SORRY TO MY GIRL!
+        </div>
+
+        <button onclick="closeAlert()">
+            ACKNOWLEDGE
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+const terminal = document.getElementById("terminal");
+const progress = document.getElementById("progress");
+const status = document.getElementById("status");
+
+let percent = 0;
+
+function updateClock() {
+    const now = new Date();
+
+    document.getElementById("clock").textContent =
+        now.toLocaleTimeString();
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+const logs = [
+    "[NETWORK] Initializing secure channel...",
+    "[SYSTEM] Analyzing browser session...",
+    "[DATABASE] Preparing simulated connection...",
+    "[WARNING] Unknown session signature detected",
+    "[NETWORK] Connection route established",
+    "[DATABASE] Session link initialized",
+    "[SECURITY] Running access verification...",
+    "[SYSTEM] Checking session permissions...",
+    "[WARNING] Unexpected connection pattern",
+    "[DATABASE] Simulated session response received",
+    "[SYSTEM] Verifying connection status...",
+    "[SECURITY] Analysis process running...",
+    "[NETWORK] Session route active",
+    "[DATABASE] Connection check completed",
+    "[SYSTEM] Preparing final report..."
+];
+
+function addLog(message) {
+    const line = document.createElement("div");
+
+    line.className = "line";
+
+    if (message.includes("WARNING")) {
+        line.classList.add("red");
+    } else if (message.includes("DATABASE")) {
+        line.classList.add("yellow");
+    } else {
+        line.classList.add("white");
+    }
+
+    const time = new Date().toLocaleTimeString();
+
+    line.textContent = "[" + time + "] " + message;
+
+    terminal.appendChild(line);
+
+    while (terminal.children.length > 20) {
+        terminal.removeChild(terminal.firstChild);
+    }
+}
+
+const timer = setInterval(function() {
+
+    percent += Math.floor(Math.random() * 4) + 1;
+
+    if (percent > 100) {
+        percent = 100;
+    }
+
+    progress.style.width = percent + "%";
+
+    if (percent < 25) {
+        status.textContent = "ANALYZING SESSION...";
+        document.getElementById("session").textContent = "DETECTED";
+        document.getElementById("database").textContent = "CONNECTING";
+
+    } else if (percent < 50) {
+        status.textContent = "ESTABLISHING DATABASE LINK...";
+        document.getElementById("database").textContent = "SIMULATED LINK";
+        document.getElementById("security").textContent = "CHECKING";
+
+    } else if (percent < 75) {
+        status.textContent = "VERIFYING CONNECTION...";
+        document.getElementById("security").textContent = "UNVERIFIED";
+        document.getElementById("access").textContent = "ANALYZING";
+
+    } else if (percent < 100) {
+        status.textContent = "FINALIZING SESSION ANALYSIS...";
+        document.getElementById("access").textContent = "PENDING";
+
+    } else {
+        status.textContent = "SIMULATION COMPLETE";
+        document.getElementById("access").textContent = "FINISHED";
+        document.getElementById("security").textContent = "CHECK FINISHED";
+
+        clearInterval(timer);
+
+        setTimeout(function() {
+            document.getElementById("overlay").style.display = "flex";
+        }, 2500);
+    }
+
+    if (Math.random() > .35) {
+        addLog(logs[Math.floor(Math.random() * logs.length)]);
+    }
+
+}, 350);
+
+function closeAlert() {
+    document.getElementById("overlay").style.display = "none";
+}
+</script>
+
+</body>
+</html>
